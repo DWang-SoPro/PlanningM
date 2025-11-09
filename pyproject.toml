@@ -1,0 +1,94 @@
+[project]
+name = "holos-multi-agent-system"
+version = "1.0.0"
+description = "河洛多智能体系统"
+authors = [
+    {name = "SII Holos Team", email = "holos-team@sii.edu.cn"}
+]
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy",
+    "psycopg2-binary",
+    "pydantic",
+    "pydantic-settings",
+    "python-multipart",
+    "httpx",
+    "python-jose[cryptography]",
+    "passlib[bcrypt]",
+    "python-dotenv",
+    "redis",
+    "celery",
+    "elasticsearch<9.0",
+    "pytest>=8.4.1",
+    "requests>=2.32.4",
+    "gradio",
+    "a2a-sdk[http-server]>=0.3.6",
+    "opentelemetry-sdk>=1.34.1",
+    "opentelemetry-exporter-otlp>=1.35.0",
+    "opentelemetry-instrumentation-starlette>=0.56b0",
+    "opentelemetry-instrumentation-fastapi>=0.56b0",
+    "holos-sdk>=0.2.4",
+    "aiohttp>=3.12.15",
+    "apscheduler>=3.10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "black",
+    "isort",
+    "flake8",
+    "mypy",
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py312']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+line_length = 88
+known_first_party = ["app"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = [
+    "sqlalchemy.*",
+    "redis.*",
+    "celery.*",
+    "elasticsearch.*",
+]
+ignore_missing_imports = true 
